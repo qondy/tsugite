@@ -699,3 +699,42 @@
     transform: translateX(-50%) translateY(0);
   }
 }
+
+// ===== 解決コンパスへの統合のお知らせ =====
+.move-notice {
+  background: $color-surface;
+  border: 2px solid #1abc9c;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 800;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    line-height: 1.7;
+    margin-bottom: $spacing-md;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+
+    .btn {
+      min-height: 44px;
+      text-decoration: none;
+    }
+  }
+
+  &__count {
+    margin-top: $spacing-sm;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}

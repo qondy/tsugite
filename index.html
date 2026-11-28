@@ -68,6 +68,18 @@
 
     <main class="app-main">
 
+      <!-- 解決コンパスへの統合のお知らせ -->
+      <section class="move-notice">
+        <h2 class="move-notice__title">Tsugite は「解決コンパス」に統合しました</h2>
+        <p class="move-notice__text">次の一手・タスクの分解・集中タイマーは、解決コンパスの「やり切る」画面で使えます。いまのプロジェクトとタスクは、下のボタンで引っ越し用データを作り、解決コンパスの「やり切る」画面のいちばん下にある「Tsugite から引っ越す」で取り込めます。</p>
+        <div class="move-notice__actions">
+          <button type="button" id="btn-move-download" class="btn btn--primary">ファイルに保存</button>
+          <button type="button" id="btn-move-copy" class="btn btn--ghost">コピーする</button>
+          <a class="btn btn--ghost" href="https://kaiketsu-compass.vercel.app" target="_blank" rel="noopener">解決コンパスを開く →</a>
+        </div>
+        <p class="move-notice__count" id="move-count"></p>
+      </section>
+
       <!-- クイックキャプチャ -->
       <form id="quick-capture-form" class="quick-capture">
         <input type="text" id="input-quick-capture" placeholder="思いついたタスクをすぐ追加（Inboxへ）" required />

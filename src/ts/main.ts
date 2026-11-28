@@ -12,6 +12,7 @@ import { getNextActionCandidates, isTaskStalled } from './nextAction';
 import { calcStreakDays, calcRecentCompletionCount } from './streak';
 import { FocusTimer, formatTime, requestNotificationPermission } from './timer';
 import { initClickTracking } from './analytics';
+import { buildExport, copyExport, downloadExport } from './move-out';
 
 initClickTracking();
 
@@ -128,6 +129,8 @@ btnLogout.addEventListener('click', () => {
 // 描画
 // ============================================================
 function renderAll(): void {
+  const moveCount = document.getElementById('move-count');
+  if (moveCount) moveCount.textContent = `引っ越すデータ：プロジェクト${allProjects.length}件・タスク${allTasks.length}件`;
   renderNextAction();
   renderStats();
   renderProjects();
@@ -615,3 +618,15 @@ btnFeedbackSend.addEventListener('click', () => {
 window.setInterval(() => {
   if (currentUid) renderAll();
 }, 60000);
+
+// ============================================================
+// 解決コンパスへの引っ越し
+// ============================================================
+document.getElementById('btn-move-download')?.addEventListener('click', () => {
+  if (!currentUid) return;
+  downloadExport(buildExport(allProjects, allTasks));
+});
+document.getElementById('btn-move-copy')?.addEventListener('click', () => {
+  if (!currentUid) return;
+  void copyExport(buildExport(allProjects, allTasks));
+});
